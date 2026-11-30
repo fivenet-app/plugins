@@ -2,6 +2,22 @@
 
 All notable changes to this project will be documented in this file.
 
+## [1.9.0] - 2026-11-30
+
+### 🚀 Features
+
+- *(ui)* Satbilize nuxt build output
+- *(fivem)* Add tablet navigation helpers and update requirements
+- *(fivem)* Migrate property helpers to dynamic properties
+
+### 🐛 Bug Fixes
+
+- *(fivem)* Cleanup files list after nuxt build output stabilization
+- *(fivem)* Stabilize tablet input focus handling
+- Bump fivenet version requirement in readme
+- *(nui)* Improve input event handling
+- *(fivem)* Restore Vue ESLint dependencies
+
 ## [1.8.0] - 2026-08-31
 
 ### 🚀 Features
