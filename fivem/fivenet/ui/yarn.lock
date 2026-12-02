@@ -1882,7 +1882,29 @@
     pathe "^2.0.3"
     unimport "^6.4.0"
 
-"@nuxt/fonts@1.2.1", "@nuxt/fonts@^1.2.0":
+"@nuxt/fonts@1.2.2":
+  version "1.2.2"
+  resolved "https://registry.yarnpkg.com/@nuxt/fonts/-/fonts-1.2.2.tgz#9e0fb7c2b7406ebefb6e9a0de9be1bac80309a8c"
+  integrity sha512-0axCvfwtVpNuyY+vRU2lw8rLKR7lv2P/ykCNf8H7pSfbfjC8vBXCDYR333IrIIPW5SuVdzF7Lz0HNbqeCCYwaw==
+  dependencies:
+    "@nuxt/kit" "^4.7.0"
+    defu "^6.1.7"
+    devframe "^1.4.0"
+    exsolve "^1.2.0"
+    fontless "^1.4.0"
+    h3 "^1.15.11"
+    magic-regexp "^0.11.2"
+    nypm "^0.6.12"
+    ofetch "^1.5.1"
+    pathe "^2.0.3"
+    std-env "^4.3.0"
+    tinyglobby "^0.2.17"
+    ufo "^1.6.4"
+    unifont "^1.0.3"
+    unplugin "^3.7.0"
+    unstorage "^1.17.6"
+
+"@nuxt/fonts@^1.2.0":
   version "1.2.1"
   resolved "https://registry.yarnpkg.com/@nuxt/fonts/-/fonts-1.2.1.tgz#2bb49aafc3a95b52cbf9cbc4ce58507a6c4feb35"
   integrity sha512-M2wvQXI49qHnfg4dHO6v4LyMyGEEXvY4Ze1/5G4w/QDv62Ne9niZ38Tqq46gG/N3gM9BwApJnc7DrtkLHn2tsw==
