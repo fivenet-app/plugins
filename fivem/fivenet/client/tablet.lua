@@ -313,6 +313,16 @@ RegisterNUICallback('getLocale', function(data, cb)
 	cb({ locale = GetLocale() })
 end)
 
+RegisterNUICallback('setLocale', function(data, cb)
+	if type(data) ~= 'table' or type(data.locale) ~= 'string' or data.locale == '' then
+		cb({ locale = GetLocale() })
+		return
+	end
+
+	TriggerEvent('fivenet:setLocale', data.locale)
+	cb({ locale = GetLocale() })
+end)
+
 RegisterCommand('tablet', function()
 	TriggerEvent('fivenet:viewTablet', not usingTablet)
 end)

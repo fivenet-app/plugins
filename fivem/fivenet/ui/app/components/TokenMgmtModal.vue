@@ -2,6 +2,7 @@
 import { copyToClipboard } from '../utils/clipboard';
 import { useTabletStore } from '../stores/tablet';
 import FiveNetLogo from './FiveNetLogo.vue';
+import LanguageSwitcherModal from './LanguageSwitcherModal.vue';
 import { fetchNUI, openURLInWindow } from '../composables/nui';
 
 type TokenMgmtOverlayResult = 'dismiss' | 'registration' | 'resetPassword';
@@ -31,6 +32,7 @@ watch(open, async () => {
 });
 
 const loading = ref(false);
+const languageModalOpen = ref(false);
 
 async function resetPassword(): Promise<void> {
     loading.value = true;
@@ -69,7 +71,7 @@ async function openRegistration(): Promise<void> {
                 </template>
 
                 <UContainer class="flex flex-col gap-y-2">
-                    <UFormGroup v-if="username" :label="t('tokenManagement.username')">
+                    <UFormField v-if="username" :label="t('tokenManagement.username')">
                         <div class="inline-flex w-full justify-center gap-2">
                             <div class="inline-flex gap-1.5">
                                 <UInput
@@ -91,9 +93,9 @@ async function openRegistration(): Promise<void> {
                                 @click="copyToClipboard(username)"
                             />
                         </div>
-                    </UFormGroup>
+                    </UFormField>
 
-                    <UFormGroup v-if="registrationToken" :label="t('tokenManagement.registrationToken')">
+                    <UFormField v-if="registrationToken" :label="t('tokenManagement.registrationToken')">
                         <div class="inline-flex w-full justify-center gap-2">
                             <div class="inline-flex gap-1.5">
                                 <UInput
@@ -113,7 +115,7 @@ async function openRegistration(): Promise<void> {
                                 @click="copyToClipboard(registrationToken)"
                             />
                         </div>
-                    </UFormGroup>
+                    </UFormField>
 
                     <UAlert
                         icon="i-mdi-information"
@@ -181,8 +183,19 @@ async function openRegistration(): Promise<void> {
                             :label="t('tokenManagement.close')"
                             @click="open = false"
                         />
+
+                        <UTooltip :text="t('tokenManagement.language')">
+                            <UButton
+                                color="neutral"
+                                icon="i-mdi-translate"
+                                variant="outline"
+                                @click="languageModalOpen = true"
+                            />
+                        </UTooltip>
                     </UFieldGroup>
                 </template>
+
+                <LanguageSwitcherModal v-model:open="languageModalOpen" />
             </UCard>
         </template>
     </UModal>

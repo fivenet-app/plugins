@@ -20,6 +20,10 @@
         "url": "FiveNet URL:",
         "resetDescription": "Use this token to reset your password.",
         "createdDescription": "Your FiveNet account was created with this username.",
-        "registrationDescription": "Use this token to create your FiveNet account."
+        "registrationDescription": "Use this token to create your FiveNet account.",
+        "language": "Language"
+    },
+    "languageSwitcher": {
+        "title": "Select language"
     }
 }

@@ -20,6 +20,10 @@
         "url": "FiveNet URL:",
         "resetDescription": "Nutze diesen Token, um dein Passwort zurückzusetzen.",
         "createdDescription": "Dein FiveNet-Konto wurde mit diesem Nutzernamen erstellt.",
-        "registrationDescription": "Nutze diesen Token, um dein FiveNet-Konto zu erstellen."
+        "registrationDescription": "Nutze diesen Token, um dein FiveNet-Konto zu erstellen.",
+        "language": "Sprache"
+    },
+    "languageSwitcher": {
+        "title": "Sprache auswählen"
     }
 }

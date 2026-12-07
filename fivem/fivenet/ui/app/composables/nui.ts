@@ -219,6 +219,10 @@ export async function getLocale(): Promise<{ locale: string }> {
     return fetchNUI('getLocale', {});
 }
 
+export async function setNuiLocale(locale: string): Promise<{ locale: string }> {
+    return fetchNUI('setLocale', { locale });
+}
+
 // NUI Callbacks
 
 export function openURLInWindow(url: string): void {
