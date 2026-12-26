@@ -3,7 +3,7 @@
   description = "Basic flake for FiveNet plugins development";
 
   inputs = {
-    nixpkgs.url = "github:nixos/nixpkgs?ref=release-26.05";
+    nixpkgs.url = "github:nixos/nixpkgs?ref=nixos-unstable";
   };
 
   outputs = { self, nixpkgs }:
