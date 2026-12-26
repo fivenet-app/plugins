@@ -2,6 +2,18 @@
 
 All notable changes to this project will be documented in this file.
 
+## [1.10.0] - 2026-12-26
+
+### 🚀 Features
+
+- *(fivem)* Add language switcher moda
+- *(fivem)* Clarify account flows and add browser demos
+
+### 🐛 Bug Fixes
+
+- *(postcss)* Update internal plugins
+- *(ui)* Adjust tablet colors
+
 ## [1.9.0] - 2026-11-30
 
 ### 🚀 Features
