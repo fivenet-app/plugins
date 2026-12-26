@@ -1,11 +1,9 @@
 <script lang="ts" setup>
 import Tablet from './components/Tablet.vue';
-import { useTokenMgmtOverlay } from './composables/useTokenMgmtOverlay';
 import { useTablet } from './composables/useTablet';
 import { useTabletStore } from './stores/tablet';
 import { getLocale, onFocusHandler, onNUIMessage, onTextInputPointerDownHandler, type NUIMessage } from './composables/nui';
 
-const tokenMgmtOverlay = useTokenMgmtOverlay();
 const { setLocale } = useI18n();
 type LocaleCode = Parameters<typeof setLocale>[0];
 
@@ -60,8 +58,22 @@ onKeyStroke('Escape', (e) => {
 });
 
 const devMode = import.meta.dev;
+const demoUrl = ref('https://demo.fivenet.app');
 if (devMode) {
-    tabletStore.setBaseUrl('https://demo.fivenet.app');
+    tabletStore.setBaseUrl(demoUrl.value);
+}
+
+function openDemoAccount(username: string, token: string): void {
+    handleNUIMessage(
+        new MessageEvent<NUIMessage>('message', {
+            data: { type: 'token', webUrl: demoUrl.value, data: { username, token } },
+        }),
+    );
+}
+
+function openDemoTablet(): void {
+    tabletStore.setBaseUrl(demoUrl.value);
+    isTabletOpen.value = true;
 }
 
 onBeforeMount(() => tabletStore.setTabletColors());
@@ -76,10 +88,20 @@ onBeforeMount(() => tabletStore.setTabletColors());
 
             <NuxtPage />
 
-            <UFieldGroup v-if="devMode" class="absolute bottom-8 left-1/2 -translate-x-1/2 transform">
-                <UButton label="Token Mgmt" icon="i-mdi-account-key" @click="tokenMgmtOverlay.open()" />
-                <UButton label="Tablet" icon="i-mdi-tablet" @click="isTabletOpen = true" />
-            </UFieldGroup>
+            <div v-if="devMode" class="absolute bottom-8 left-1/2 flex -translate-x-1/2 flex-col items-center gap-2">
+                <UFieldGroup>
+                    <UInput v-model="demoUrl" aria-label="FiveNet URL" placeholder="FiveNet URL" class="w-72" />
+                    <UButton label="Tablet" icon="i-mdi-tablet" @click="openDemoTablet" />
+                </UFieldGroup>
+                <UFieldGroup>
+                    <UButton label="New account" @click="openDemoAccount('', '123456')" />
+                    <UButton label="Existing account" @click="openDemoAccount('demo.user', '')" />
+                    <UButton label="Reset token ready" @click="openDemoAccount('demo.user', '123456')" />
+                </UFieldGroup>
+                <span class="text-xs text-neutral-400"
+                    >Browser demo: token 123456 is simulated and cannot be used to submit forms.</span
+                >
+            </div>
         </UApp>
     </div>
 </template>

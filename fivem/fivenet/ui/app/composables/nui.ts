@@ -89,6 +89,24 @@ type NUIResponse = boolean | string | object;
 export async function fetchNUI<T = NUIRequest, V = NUIResponse>(method: string, data: T): Promise<V> {
     const body = JSON.stringify(data);
     logger.debug(`Fetch ${method}:`, body);
+    if (import.meta.dev && !(window as any).GetParentResourceName) {
+        if (method === 'resetPassword') {
+            const tabletStore = useTabletStore();
+            window.setTimeout(() => {
+                window.postMessage(
+                    {
+                        type: 'token',
+                        webUrl: tabletStore.baseUrl ?? '',
+                        data: { username: tabletStore.username, token: '123456' },
+                    } satisfies NUIMessage,
+                    window.location.origin,
+                );
+            }, 200);
+        }
+        if (method === 'getLocale') return { locale: 'en' } as V;
+        if (method === 'setLocale') return data as unknown as V;
+        return true as V;
+    }
     const resp = await fetch(`https://${getParentResourceName()}/${method}`, {
         method: 'POST',
         headers: {

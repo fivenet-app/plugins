@@ -3,7 +3,7 @@ import { copyToClipboard } from '../utils/clipboard';
 import { useTabletStore } from '../stores/tablet';
 import FiveNetLogo from './FiveNetLogo.vue';
 import LanguageSwitcherModal from './LanguageSwitcherModal.vue';
-import { fetchNUI, openURLInWindow } from '../composables/nui';
+import { fetchNUI, getParentResourceName, openURLInWindow } from '../composables/nui';
 
 type TokenMgmtOverlayResult = 'dismiss' | 'registration' | 'resetPassword';
 
@@ -42,14 +42,22 @@ async function resetPassword(): Promise<void> {
 async function openResetPassword(): Promise<void> {
     closeResult.value = 'resetPassword';
     open.value = false;
-    tabletStore.setPath(`/auth/login?tab=forgotPassword&registrationToken=${registrationToken.value}#`);
+    const query = new URLSearchParams({
+        tab: 'forgotPassword',
+        registrationToken: registrationToken.value,
+        nui: getParentResourceName(),
+    });
+    tabletStore.setPath(`/auth/login?${query}#`);
+    tabletStore.reload();
     isTabletOpen.value = true;
 }
 
 async function openRegistration(): Promise<void> {
     closeResult.value = 'registration';
     open.value = false;
-    tabletStore.setPath(`/auth/registration?registrationToken=${registrationToken.value}#`);
+    const query = new URLSearchParams({ registrationToken: registrationToken.value, nui: getParentResourceName() });
+    tabletStore.setPath(`/auth/registration?${query}#`);
+    tabletStore.reload();
     isTabletOpen.value = true;
 }
 </script>

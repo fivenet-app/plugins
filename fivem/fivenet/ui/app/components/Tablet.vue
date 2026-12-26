@@ -23,7 +23,7 @@ watch(isTabletOpen, async () => {
         if (initiated.value === false) {
             initiated.value = true;
 
-            setIframeURL();
+            setIframeURL(path.value);
         }
 
         turnedOn.value = true;
