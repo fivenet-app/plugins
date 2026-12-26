@@ -161,7 +161,7 @@ onClickOutside(modalRef, (event) => {
                 <UTooltip :text="t('tablet.reload')" class="absolute -end-[32px] top-[100px] h-[44px]">
                     <UButton
                         class="rounded-e-lg rounded-l-none border-none shadow-none ring-0 dark:hover:bg-neutral-700"
-                        color="gray"
+                        color="neutral"
                         icon="i-mdi-refresh"
                         @click="refreshTablet()"
                     />
@@ -173,7 +173,7 @@ onClickOutside(modalRef, (event) => {
                 >
                     <UButton
                         class="rounded-e-lg rounded-l-none shadow-none ring-0 dark:hover:bg-neutral-700"
-                        :color="folded ? 'gray' : 'white'"
+                        :color="folded ? 'neutral' : 'white'"
                         :icon="folded ? 'i-mdi-phone-rotate-landscape' : 'i-mdi-phone-rotate-portrait'"
                         @click="folded = !folded"
                     />
@@ -186,7 +186,7 @@ onClickOutside(modalRef, (event) => {
                     <UButton
                         class="w-[20px] rounded-e-lg rounded-l-none shadow-none ring-0"
                         :class="turnedOn ? 'dark:hover:bg-neutral-700' : 'hover:bg-orange-500 dark:hover:bg-orange-500'"
-                        :color="turnedOn ? 'gray' : 'orange'"
+                        :color="turnedOn ? 'neutral' : 'orange'"
                         block
                         @click="turnedOn = !turnedOn"
                     />

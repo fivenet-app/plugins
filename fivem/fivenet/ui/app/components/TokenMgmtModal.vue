@@ -106,11 +106,13 @@ async function openRegistration(): Promise<void> {
                     <UFormField v-if="registrationToken" :label="t('tokenManagement.registrationToken')">
                         <div class="inline-flex w-full justify-center gap-2">
                             <div class="inline-flex gap-1.5">
-                                <UInput
+                                <UPinInput
+                                    :model-value="registrationToken.split('').map(Number)"
                                     disabled
-                                    :model-value="registrationToken"
+                                    type="number"
+                                    :length="6"
+                                    :separator="3"
                                     size="xl"
-                                    :ui="{ base: 'text-center text-white font-semibold' }"
                                 />
                             </div>
 
@@ -160,7 +162,7 @@ async function openRegistration(): Promise<void> {
                     <UButton
                         v-else
                         block
-                        color="green"
+                        color="success"
                         icon="i-mdi-user-add"
                         :label="t('tokenManagement.createAccount')"
                         size="md"
