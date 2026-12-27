@@ -2036,10 +2036,10 @@
     rc9 "^3.1.0"
     std-env "^4.3.0"
 
-"@nuxt/ui@4.13.1":
-  version "4.13.1"
-  resolved "https://registry.yarnpkg.com/@nuxt/ui/-/ui-4.13.1.tgz#bd5f20aeb9a34e5c5c9d3ea14a6b1e84f1ea3f3e"
-  integrity sha512-tpRFyjqwev8PzLsIjCRPhMmjs/H2WYKW2fFw52L388cNeZ0m/3mtqEnbMj2kOv9zJ9NByZELOXYkOHZDvIgABw==
+"@nuxt/ui@4.13.3":
+  version "4.13.3"
+  resolved "https://registry.yarnpkg.com/@nuxt/ui/-/ui-4.13.3.tgz#c46744b42ffaf5843af2ad694f576fd72efd8ebd"
+  integrity sha512-XQmJKGuUzc3b1U8AfjoaaAQ8rNT8+UiPeOyqK0yCi6pQf/jbpyEpzdFuqsJLxeZ5NbgHv8quB692Ef6hMRmJYg==
   dependencies:
     "@floating-ui/dom" "^1.8.0"
     "@iconify/vue" "^5.0.5"
