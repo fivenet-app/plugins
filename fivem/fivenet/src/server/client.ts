@@ -19,6 +19,9 @@ async function SetupClient(host: string, token: string, insecure: boolean, logLe
     transport = new GrpcTransport({
         host: host,
         channelCredentials: insecure ? ChannelCredentials.createInsecure() : ChannelCredentials.createSsl(),
+        clientOptions: {
+            'grpc.primary_user_agent': `fivenet/${GetResourceMetadata(GetCurrentResourceName(), 'version', 0)} node-js/${process.versions.node}`,
+        },
         meta: {
             authorization: `Bearer ${token}`,
         },
